@@ -1,5 +1,4 @@
 # CADiff
-# CADiff
 
 Official repository for the paper **"CADiff: Change-Aware Diffusion Model for Remote Sensing Image Fusion"**.
 
