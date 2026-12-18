@@ -509,12 +509,12 @@ class model(nn.Module):
 
         for i, block in enumerate(self.blocks):
             x = block(x, c, cond)
-            if i == 0:
-                first_block_feat = x # L2-L4
+            if i == 1:
+                align_block_feat = x  # 第 2 层 DiT block 特征用于大模型蒸馏对齐
         x = self.final_layer(x, c)
         x = self.unpatchify(x)
         x = self.refine(x) + base
-        return x, first_block_feat, F0_aligned_all
+        return x, align_block_feat, F0_aligned_all
 
 def get_2d_sincos_pos_embed(embed_dim, grid_size, cls_token=False, extra_tokens=0):
     """
